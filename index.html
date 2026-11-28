@@ -218,7 +218,7 @@ function saveDB() {
   catch { alert("Память заполнена! Скачайте резервную копию на 5-й странице."); }
 }
 
-function openModal(html) { document.getElementById("modalBody").innerHTML = html; document.getElementById("modalRoot").classList.add("open"); }
+function openModal(html) { document.getElementById("modalBody").innerHTML = html.split("${curSym()}").join(curSym()); document.getElementById("modalRoot").classList.add("open"); }
 function closeModal() { const m = document.getElementById("modalRoot"); m.classList.remove("open"); }
 
 const DEFAULT_PRICES = [
@@ -278,7 +278,7 @@ function renderCurrentPage() {
   else if (pageIdx === 4) renderCustomSheetsPage();
   else renderBackupPage();
   const sh = document.getElementById("sheet");
-  if (sh && sh.innerHTML.includes("${curSym()}")) {
+  if (sh) {
     sh.innerHTML = sh.innerHTML.split("${curSym()}").join(curSym());
   }
 }
@@ -885,7 +885,7 @@ function eraseAllOnSheet() {
         <div style="flex:1">
           <label>Валюта денег</label>
           <select style="margin:2px 0 0" onchange="db.settings.currency=this.value;saveDB();renderBackupPage()">
-            <option value="₽" ${s.currency==='₽'?'selected':''}>₽ (Рубли)</option>
+            <option value="${curSym()}" ${s.currency==='${curSym()}'?'selected':''}>${curSym()} (Рубли)</option>
             <option value="₸" ${s.currency==='₸'?'selected':''}>₸ (Тенге)</option>
             <option value="Br" ${s.currency==='Br'?'selected':''}>Br (Бел. руб)</option>
             <option value="$" ${s.currency==='$'?'selected':''}>$ (Доллары)</option>

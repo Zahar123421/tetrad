@@ -218,7 +218,7 @@ function saveDB() {
   catch { alert("Память заполнена! Скачайте резервную копию на 5-й странице."); }
 }
 
-function openModal(html) { document.getElementById("modalBody").innerHTML = html.split("${curSym()}").join(curSym()); document.getElementById("modalRoot").classList.add("open"); }
+function openModal(html) { document.getElementById("modalBody").innerHTML = html.split("₽").join(curSym()); document.getElementById("modalRoot").classList.add("open"); }
 function closeModal() { const m = document.getElementById("modalRoot"); m.classList.remove("open"); }
 
 const DEFAULT_PRICES = [
@@ -279,7 +279,7 @@ function renderCurrentPage() {
   else renderBackupPage();
   const sh = document.getElementById("sheet");
   if (sh) {
-    sh.innerHTML = sh.innerHTML.split("${curSym()}").join(curSym());
+    sh.innerHTML = sh.innerHTML.split("₽").join(curSym());
   }
 }
 
@@ -327,9 +327,9 @@ function renderBookingsPage() {
       const done = b.status === "done";
       return `<div class="note-card">
         <div class="between"><b>${b.time} — ${name}</b><span style="font-size:12px;font-weight:700;color:${done?'var(--green)':'var(--accent)'}">${done?'Выполнено':'Записан'}</span></div>
-        <div style="font-size:14px;margin:4px 0">${b.service} • <b>${b.price} ${curSym()}</b></div>
+        <div style="font-size:14px;margin:4px 0">${b.service} • <b>${b.price} ₽</b></div>
         <div class="row" style="margin-top:6px">
-          ${!done ? `<button class="btn btn-green btn-sm" onclick="finishBooking('${b.id}')">Готово (+${b.price} ${curSym()})</button>` : ''}
+          ${!done ? `<button class="btn btn-green btn-sm" onclick="finishBooking('${b.id}')">Готово (+${b.price} ₽)</button>` : ''}
           ${cl ? `<button class="btn btn-soft btn-sm" onclick="openClientCardModal('${cl.id}')">Техкарта</button>` : ''}
           <button class="btn btn-red btn-sm" onclick="delBooking('${b.id}')">Удалить</button>
         </div>
@@ -349,7 +349,7 @@ function openNewBooking() {
       <div style="flex:1"><label>Время</label><input type="time" id="nbTime" value="10:00"></div>
     </div>
     <label>Процедура</label><input id="nbSrv" placeholder="Окрашивание / Стрижка">
-    <label>Цена (${curSym()})</label><input type="number" id="nbPrice" placeholder="3500">
+    <label>Цена (₽)</label><input type="number" id="nbPrice" placeholder="3500">
     <button class="btn btn-full" onclick="saveNewBooking()">Записать</button>
   `);
 }
@@ -500,7 +500,7 @@ function renderFinancePage() {
   const cats = {};
   items.filter(f => f.type === "expense").forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
   const catBox = Object.keys(cats).length ? `<div class="note-card"><b>Расходы по статьям:</b>` +
-    Object.entries(cats).map(([k, v]) => `<div class="between" style="font-size:14px;margin-top:4px"><span>${k}</span><b style="color:var(--red)">-${v} ${curSym()}</b></div>`).join("") + `</div>` : "";
+    Object.entries(cats).map(([k, v]) => `<div class="between" style="font-size:14px;margin-top:4px"><span>${k}</span><b style="color:var(--red)">-${v} ₽</b></div>`).join("") + `</div>` : "";
 
   let yearTable = "";
   if (finMode === "year") {
@@ -509,7 +509,7 @@ function renderFinancePage() {
       const mk = `${String(i + 1).padStart(2, "0")}.${finFilter}`;
       const mi = db.finance.filter(f => f.type === "income" && f.date.endsWith(mk)).reduce((s, x) => s + x.amount, 0);
       const me = db.finance.filter(f => f.type === "expense" && f.date.endsWith(mk)).reduce((s, x) => s + x.amount, 0);
-      return `<div class="between" style="font-size:13px;border-bottom:1px solid #eee;padding:3px 0"><span>${mn}</span><span>+${mi} / -${me} = <b>${mi - me} ${curSym()}</b></span></div>`;
+      return `<div class="between" style="font-size:13px;border-bottom:1px solid #eee;padding:3px 0"><span>${mn}</span><span>+${mi} / -${me} = <b>${mi - me} ₽</b></span></div>`;
     }).join("") + `</div>`;
   }
 
@@ -523,8 +523,8 @@ function renderFinancePage() {
     <div class="note-card between" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%);border:1.5px solid #93c5fd">
       <div>
         <div style="font-size:12px;font-weight:700;color:#1d4ed8">КОШЕЛЁК (ВСЕГО ДЕНЕГ ЧИСТЫМИ)</div>
-        <div style="font-size:22px;font-weight:800;color:${walletBalance>=0?'#15803d':'#b91c1c'};margin-top:2px">${walletBalance} ${curSym()}</div>
-        <div style="font-size:11px;color:var(--muted)">Начально: ${startWallet} ${curSym()} | +${totalAllInc} ${curSym()} / -${totalAllExp} ${curSym()}</div>
+        <div style="font-size:22px;font-weight:800;color:${walletBalance>=0?'#15803d':'#b91c1c'};margin-top:2px">${walletBalance} ₽</div>
+        <div style="font-size:11px;color:var(--muted)">Начально: ${startWallet} ₽ | +${totalAllInc} ₽ / -${totalAllExp} ₽</div>
       </div>
       <button class="btn btn-soft btn-sm" onclick="editWalletStart()">Задать</button>
     </div>
@@ -536,9 +536,9 @@ function renderFinancePage() {
       <div style="margin-left:auto">${picker}</div>
     </div>
     <div class="note-card between" style="text-align:center">
-      <div><small>Доход</small><div style="color:var(--green);font-weight:700">+${inc} ${curSym()}</div></div>
-      <div><small>Расход</small><div style="color:var(--red);font-weight:700">-${exp} ${curSym()}</div></div>
-      <div><small>Чистыми</small><div style="color:${prof>=0?'var(--green)':'var(--red)'};font-weight:700">${prof} ${curSym()}</div></div>
+      <div><small>Доход</small><div style="color:var(--green);font-weight:700">+${inc} ₽</div></div>
+      <div><small>Расход</small><div style="color:var(--red);font-weight:700">-${exp} ₽</div></div>
+      <div><small>Чистыми</small><div style="color:${prof>=0?'var(--green)':'var(--red)'};font-weight:700">${prof} ₽</div></div>
     </div>
     <div class="row" style="margin-bottom:10px">
       <button class="btn btn-green btn-full" onclick="openFinEntry('income')">+ Доход</button>
@@ -548,7 +548,7 @@ function renderFinancePage() {
     ${items.slice().reverse().map(f => `
       <div class="note-card between">
         <div><b>${f.category}</b><div style="font-size:12px;color:var(--muted)">${f.date} ${f.note ? '• ' + f.note : ''}</div></div>
-        <div class="row"><b style="color:${f.type==='income'?'var(--green)':'var(--red)'}">${f.type==='income'?'+':'-'}${f.amount} ${curSym()}</b><button class="btn btn-red btn-sm" onclick="delFin('${f.id}')">×</button></div>
+        <div class="row"><b style="color:${f.type==='income'?'var(--green)':'var(--red)'}">${f.type==='income'?'+':'-'}${f.amount} ₽</b><button class="btn btn-red btn-sm" onclick="delFin('${f.id}')">×</button></div>
       </div>
     `).join("")}
   `;
@@ -558,7 +558,7 @@ function editWalletStart() {
   openModal(`
     <h3 style="margin-top:0">Начальная сумма в кошельке</h3>
     <p style="font-size:13px;color:var(--muted);margin-top:0">Укажите, сколько денег было в кошельке до начала записей. Все доходы и расходы из тетрадки прибавятся к этой сумме автоматически.</p>
-    <label>Сколько было денег (${curSym()})</label>
+    <label>Сколько было денег (₽)</label>
     <input type="number" id="wsVal" value="${cur}" placeholder="10000">
     <button class="btn btn-full" onclick="db.walletStart=Number(document.getElementById('wsVal').value)||0;saveDB();closeModal();renderFinancePage()">Сохранить в кошелёк</button>
   `);
@@ -575,7 +575,7 @@ function openFinEntry(type) {
     <label>Статья (напишите свою или выберите)</label>
     <div class="row" style="margin:4px 0 4px">${chips}</div>
     <input id="feCat" placeholder="${isInc ? 'Например: Сложное окрашивание' : 'Например: Краска, оксид, аренда...'}">
-    <label>Сумма (${curSym()})</label><input type="number" id="feAmt" placeholder="2500">
+    <label>Сумма (₽)</label><input type="number" id="feAmt" placeholder="2500">
     <label>Заметка</label><input id="feNote" placeholder="Необязательно">
     <button class="btn ${isInc?'btn-green':'btn-red'} btn-full" onclick="saveFinEntry('${type}')">Записать</button>
   `);
@@ -885,7 +885,7 @@ function eraseAllOnSheet() {
         <div style="flex:1">
           <label>Валюта денег</label>
           <select style="margin:2px 0 0" onchange="db.settings.currency=this.value;saveDB();renderBackupPage()">
-            <option value="${curSym()}" ${s.currency==='${curSym()}'?'selected':''}>${curSym()} (Рубли)</option>
+            <option value="₽" ${s.currency==='₽'?'selected':''}>₽ (Рубли)</option>
             <option value="₸" ${s.currency==='₸'?'selected':''}>₸ (Тенге)</option>
             <option value="Br" ${s.currency==='Br'?'selected':''}>Br (Бел. руб)</option>
             <option value="$" ${s.currency==='$'?'selected':''}>$ (Доллары)</option>
@@ -941,9 +941,9 @@ function upBackup(ev) { const f = ev.target.files; if (!f) return; const r = new
 
 /* === НАСТРОЙКИ, ТЕМЫ, ВАЛЮТА, ЯЗЫК, ЗВУК И ФОНОВАЯ МУЗЫКА === */
 if (!db.settings) {
-  db.settings = { currency: "${curSym()}", theme: "classic", lang: "ru", sound: true, music: false, musicVol: 0.25, largeText: false };
+  db.settings = { currency: "₽", theme: "classic", lang: "ru", sound: true, music: false, musicVol: 0.25, largeText: false };
 }
-const curSym = () => (db.settings && db.settings.currency) || "${curSym()}";
+const curSym = () => (db.settings && db.settings.currency) || "₽";
 
 const I18N = {
   ru: { tabs: ["Записи","Техкарты","Финансы","Прайсы","Свои листы","Настройки"], prev: "◀ Назад", next: "Вперёд ▶" },

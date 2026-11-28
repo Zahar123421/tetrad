@@ -245,18 +245,17 @@ let priceEditMode = false;
 
 function goPage(idx, dir = 1) {
   if (idx < 0 || idx > 5) return;
-  playPageFlipSound(); const sheet = document.getElementById("sheet");
-  sheet.classList.add(dir >= 0 ? "flip-next" : "flip-prev");
-  setTimeout(() => {
-    pageIdx = idx;
-    if (pageIdx !== 3) priceEditMode = false;
-    document.querySelectorAll(".bm").forEach((b, i) => b.classList.toggle("active", i === pageIdx));
-    document.getElementById("pageIndicator").textContent = `Стр. ${pageIdx + 1} из 6`;
-    renderCurrentPage();
-    sheet.classList.remove("flip-next", "flip-prev", "enter-next", "enter-prev");
-    void sheet.offsetWidth;
-    sheet.classList.add(dir >= 0 ? "enter-next" : "enter-prev");
-  }, 180);
+  try { playPageFlipSound(); } catch(e) {}
+  pageIdx = idx;
+  if (pageIdx !== 3) priceEditMode = false;
+  document.querySelectorAll(".bm").forEach((b, i) => b.classList.toggle("active", i === pageIdx));
+  const ind = document.getElementById("pageIndicator");
+  if (ind) ind.textContent = `Стр. ${pageIdx + 1} из 6`;
+  const sheet = document.getElementById("sheet");
+  sheet.classList.remove("flip-next", "flip-prev", "enter-next", "enter-prev");
+  renderCurrentPage();
+  void sheet.offsetWidth;
+  sheet.classList.add(dir >= 0 ? "enter-next" : "enter-prev");
 }
 function turnPage(delta) { goPage(pageIdx + delta, delta); }
 
@@ -959,7 +958,7 @@ function applyAppSettings() {
   const dict = I18N[s.lang || "ru"] || I18N.ru;
   document.querySelectorAll(".bm").forEach((el, i) => { if (dict.tabs[i]) el.textContent = dict.tabs[i]; });
   const btns = document.querySelectorAll(".turn-btn");
-  if (btns.length >= 2) { btns.textContent = dict.prev; btns.textContent = dict.next; }
+  if (btns.length >= 2) { btns[0].textContent = dict.prev; btns[1].textContent = dict.next; }
 }
 
 let audioCtx = null;
@@ -1115,9 +1114,69 @@ function submitAuth() {
 function logoutUser() {
   delCookie("salon_session");
   localStorage.removeItem("salon_session_ls");
-  applyAppSettings(); checkAuth();
+  if (!db.clients.length && !db.bookings.length) {
+  const demoId = "c_demo1";
+  db.clients.push({
+    id: demoId,
+    name: "Анна (пример)",
+    phone: "+7 900 123-45-67",
+    cards: [{
+      date: ruToday(),
+      base: "6.0",
+      gray: "20%",
+      formula: "Estel 7/76 (30г) + 8/65 (15г)",
+      oxide: "6% (1:1)",
+      time: "35",
+      note: "Тёплый русый оттенок",
+      photoBefore: "",
+      photoAfter: ""
+    }]
+  });
+  db.bookings.push({
+    id: "b_demo1",
+    clientId: demoId,
+    clientName: "Анна (пример)",
+    date: ruToday(),
+    time: "11:00",
+    service: "Окрашивание 1 тон",
+    price: 2500,
+    status: "plan"
+  });
+  saveDB();
+}
+applyAppSettings(); checkAuth();
 }
 
+if (!db.clients.length && !db.bookings.length) {
+  const demoId = "c_demo1";
+  db.clients.push({
+    id: demoId,
+    name: "Анна (пример)",
+    phone: "+7 900 123-45-67",
+    cards: [{
+      date: ruToday(),
+      base: "6.0",
+      gray: "20%",
+      formula: "Estel 7/76 (30г) + 8/65 (15г)",
+      oxide: "6% (1:1)",
+      time: "35",
+      note: "Тёплый русый оттенок",
+      photoBefore: "",
+      photoAfter: ""
+    }]
+  });
+  db.bookings.push({
+    id: "b_demo1",
+    clientId: demoId,
+    clientName: "Анна (пример)",
+    date: ruToday(),
+    time: "11:00",
+    service: "Окрашивание 1 тон",
+    price: 2500,
+    status: "plan"
+  });
+  saveDB();
+}
 applyAppSettings(); checkAuth();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}</script></body>

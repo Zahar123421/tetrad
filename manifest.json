@@ -1,0 +1,16 @@
+﻿{
+  "name": "РўРµС‚СЂР°РґСЊ РњР°СЃС‚РµСЂР°",
+  "short_name": "РўРµС‚СЂР°РґСЊ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8dfd5",
+  "theme_color": "#fffdf9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

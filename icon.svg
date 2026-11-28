@@ -1,0 +1,11 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#e8dfd5"/>
+  <rect x="76" y="56" width="368" height="400" rx="34" fill="#fffdf9" stroke="#cbd5e1" stroke-width="8"/>
+  <line x1="126" y1="56" x2="126" y2="456" stroke="#f2a6a6" stroke-width="6"/>
+  <path d="M126 140 H444 M126 200 H444 M126 260 H444 M126 320 H444 M126 380 H444" stroke="#d4e3f3" stroke-width="4"/>
+  <circle cx="76" cy="120" r="10" fill="#374151"/><circle cx="76" cy="185" r="10" fill="#374151"/>
+  <circle cx="76" cy="250" r="10" fill="#374151"/><circle cx="76" cy="315" r="10" fill="#374151"/><circle cx="76" cy="380" r="10" fill="#374151"/>
+  <rect x="165" y="135" width="230" height="72" rx="14" fill="#2563eb"/>
+  <text x="280" y="180" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">ТЕТРАДЬ</text>
+  <text x="280" y="255" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#1f2937" text-anchor="middle">МАСТЕРА</text>
+</svg>

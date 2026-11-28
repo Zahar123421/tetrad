@@ -155,6 +155,16 @@ body.theme-dark .turn-btn { background: #334155; color: #f8fafc; border-color: #
 body.font-large { font-size: 17px; }
 body.font-large .note-card, body.font-large input, body.font-large select { font-size: 17px; }
 </style>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    for (let r of regs) { r.unregister(); }
+  });
+}
+if ('caches' in window) {
+  caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+}
+</script>
 </head>
 <body>
 <div id="authScreen" style="display:none;position:fixed;inset:0;background:#e8dfd5;z-index:100;align-items:center;justify-content:center;padding:16px">
@@ -218,7 +228,7 @@ function saveDB() {
   catch { alert("Память заполнена! Скачайте резервную копию на 5-й странице."); }
 }
 
-function openModal(html) { document.getElementById("modalBody").innerHTML = html.split("₽").join(curSym()); document.getElementById("modalRoot").classList.add("open"); }
+function openModal(html) { document.getElementById("modalBody").innerHTML = html.split("₽").join("₽"); document.getElementById("modalRoot").classList.add("open"); }
 function closeModal() { const m = document.getElementById("modalRoot"); m.classList.remove("open"); }
 
 const DEFAULT_PRICES = [
@@ -279,7 +289,7 @@ function renderCurrentPage() {
   else renderBackupPage();
   const sh = document.getElementById("sheet");
   if (sh) {
-    sh.innerHTML = sh.innerHTML.split("₽").join(curSym());
+    sh.innerHTML = sh.innerHTML.split("₽").join("₽");
   }
 }
 
@@ -943,7 +953,7 @@ function upBackup(ev) { const f = ev.target.files; if (!f) return; const r = new
 if (!db.settings) {
   db.settings = { currency: "₽", theme: "classic", lang: "ru", sound: true, music: false, musicVol: 0.25, largeText: false };
 }
-const curSym = () => (db.settings && db.settings.currency) || "₽";
+
 
 const I18N = {
   ru: { tabs: ["Записи","Техкарты","Финансы","Прайсы","Свои листы","Настройки"], prev: "◀ Назад", next: "Вперёд ▶" },
@@ -1179,5 +1189,5 @@ if (!db.clients.length && !db.bookings.length) {
 }
 applyAppSettings(); checkAuth();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}</script></body>
+</body>
 </html>

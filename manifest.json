@@ -1,6 +1,6 @@
-﻿{
-  "name": "РўРµС‚СЂР°РґСЊ РњР°СЃС‚РµСЂР°",
-  "short_name": "РўРµС‚СЂР°РґСЊ",
+?{
+  "name": "Тетрадь Мастера",
+  "short_name": "Тетрадь",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#e8dfd5",

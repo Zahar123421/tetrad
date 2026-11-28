@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+?<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="РўРµС‚СЂР°РґСЊ РњР°СЃС‚РµСЂР°">
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg"><title>РўРµС‚СЂР°РґСЊ РџР°СЂРёРєРјР°С…РµСЂР° РІ РљР»РµС‚РѕС‡РєСѓ</title>
+<meta name="apple-mobile-web-app-title" content="Тетрадь Мастера">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg"><title>Тетрадь Парикмахера в Клеточку</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com/css2?family=Bad+Script&family=Caveat:wght@600&family=Comfortaa:wght@600&family=Cormorant+Garamond:wght@600&family=JetBrains+Mono:wght@500&family=Lobster&family=Marck+Script&family=Montserrat:wght@600&family=Neucha&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ body {
   background-image: radial-gradient(circle, #374151 3.5px, transparent 4px);
   background-size: 14px 28px; pointer-events: none;
 }
-/* РўРµС‚СЂР°РґРЅС‹Р№ Р»РёСЃС‚ Р’ РљР›Р•РўРћР§РљРЈ СЃ РєСЂР°СЃРЅРѕР№ Р»РёРЅРёРµР№ РїРѕР»РµР№ */
+/* Тетрадный лист В КЛЕТОЧКУ с красной линией полей */
 .paper-sheet {
   flex: 1; padding: 12px 14px 72px 32px; overflow-y: auto;
   background-color: var(--paper);
@@ -83,7 +83,7 @@ input, select, textarea {
 }
 label { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-/* РҐРѕР»СЃС‚ РґР»СЏ СЃРІРѕР±РѕРґРЅРѕРіРѕ Р»РёСЃС‚Р° РІ РєР»РµС‚РѕС‡РєСѓ */
+/* Холст для свободного листа в клеточку */
 .canvas-stage {
   position: relative; width: calc(100% + 26px); margin-left: -16px;
   height: calc(100vh - 195px); min-height: 520px;
@@ -112,7 +112,7 @@ label { font-size: 12px; font-weight: 700; color: var(--muted); }
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 40; display: none; align-items: flex-end; justify-content: center; }
 .modal.open { display: flex; }
 .modal-sheet { background: var(--paper); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
-/* РџР»Р°РІРЅС‹Рµ Р°РЅРёРјР°С†РёРё С‚РµС‚СЂР°РґРєРё, СЃС‚СЂР°РЅРёС†, С€С‚РѕСЂРѕРє Рё РєРЅРѕРїРѕРє */
+/* Плавные анимации тетрадки, страниц, шторок и кнопок */
 #authScreen { transition: opacity 0.45s ease; }
 #authScreen > div { transform-origin: left center; transition: transform 0.6s cubic-bezier(.22,.61,.36,1), opacity 0.45s ease; }
 #authScreen.cover-open { opacity: 0; pointer-events: none; }
@@ -142,7 +142,7 @@ label { font-size: 12px; font-weight: 700; color: var(--muted); }
 .modal.open { opacity: 1; }
 .modal-sheet { transform: translateY(100%); transition: transform 0.32s cubic-bezier(.22,.61,.36,1); }
 .modal.open .modal-sheet { transform: translateY(0); }
-/* РўРµРјС‹ РѕС„РѕСЂРјР»РµРЅРёСЏ С‚РµС‚СЂР°РґРё */
+/* Темы оформления тетради */
 body.theme-craft { --cover: #d6c7b2; --paper: #fbf5e8; --grid: #dfd3be; --margin-line: #d98276; --ink: #292524; }
 body.theme-rose  { --cover: #f3dce2; --paper: #fff9fb; --grid: #f3d5df; --margin-line: #e11d48; --ink: #1f2937; }
 body.theme-dark  { --cover: #0f172a; --paper: #1e293b; --grid: #334155; --margin-line: #f87171; --ink: #f8fafc; --muted: #94a3b8; }
@@ -161,38 +161,38 @@ body.font-large .note-card, body.font-large input, body.font-large select { font
   <div style="width:100%;max-width:400px;background:#fffdf9;border-radius:10px 22px 22px 10px;padding:24px 20px 24px 34px;border:1.5px solid #cbd5e1;box-shadow:0 12px 32px rgba(0,0,0,0.16);position:relative;background-image:linear-gradient(90deg,transparent 24px,#f2a6a6 24px,#f2a6a6 25.5px,transparent 25.5px),linear-gradient(to right,#d4e3f3 1px,transparent 1px),linear-gradient(to bottom,#d4e3f3 1px,transparent 1px);background-size:100% 100%,20px 20px,20px 20px">
     <div class="spiral"></div>
     <div style="text-align:center;margin-bottom:16px">
-      <div style="display:inline-block;padding:6px 16px;border:2px solid #1f2937;border-radius:8px;background:#fff;font-weight:800;font-size:18px;letter-spacing:1px">РўР•РўР РђР”Р¬ РњРђРЎРўР•Р Рђ</div>
-      <div id="authSub" style="font-size:13px;color:#4b5563;margin-top:6px;font-weight:600">РЎРѕР·РґР°Р№С‚Рµ Р»РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚ РјР°СЃС‚РµСЂР°</div>
+      <div style="display:inline-block;padding:6px 16px;border:2px solid #1f2937;border-radius:8px;background:#fff;font-weight:800;font-size:18px;letter-spacing:1px">ТЕТРАДЬ МАСТЕРА</div>
+      <div id="authSub" style="font-size:13px;color:#4b5563;margin-top:6px;font-weight:600">Создайте личный кабинет мастера</div>
     </div>
     <div id="authNameWrap">
-      <label>РРјСЏ РјР°СЃС‚РµСЂР° (РїРѕРґРїРёСЃСЊ РЅР° РѕР±Р»РѕР¶РєРµ)</label>
-      <input id="authName" placeholder="РќР°РїСЂРёРјРµСЂ: РђРЅР°СЃС‚Р°СЃРёСЏ">
+      <label>Имя мастера (подпись на обложке)</label>
+      <input id="authName" placeholder="Например: Анастасия">
     </div>
-    <label>Р›РѕРіРёРЅ</label>
-    <input id="authLogin" placeholder="РџСЂРёРґСѓРјР°Р№С‚Рµ Р»РѕРіРёРЅ" autocapitalize="none">
-    <label>РџР°СЂРѕР»СЊ РёР»Рё РџРРќ-РєРѕРґ</label>
-    <input type="password" id="authPass" placeholder="вЂўвЂўвЂўвЂў">
-    <button class="btn btn-full" style="margin-top:8px;padding:11px;font-size:15px" id="authBtn" onclick="submitAuth()">РћС‚РєСЂС‹С‚СЊ С‚РµС‚СЂР°РґСЊ</button>
+    <label>Логин</label>
+    <input id="authLogin" placeholder="Придумайте логин" autocapitalize="none">
+    <label>Пароль или ПИН-код</label>
+    <input type="password" id="authPass" placeholder="••••">
+    <button class="btn btn-full" style="margin-top:8px;padding:11px;font-size:15px" id="authBtn" onclick="submitAuth()">Открыть тетрадь</button>
     <div style="text-align:center;margin-top:12px">
-      <span id="authToggle" style="font-size:13px;color:#2563eb;font-weight:700;cursor:pointer" onclick="toggleAuthMode()">РЈР¶Рµ РµСЃС‚СЊ Р°РєРєР°СѓРЅС‚? Р’РѕР№С‚Рё</span>
+      <span id="authToggle" style="font-size:13px;color:#2563eb;font-weight:700;cursor:pointer" onclick="toggleAuthMode()">Уже есть аккаунт? Войти</span>
     </div>
   </div>
 </div>
 <div class="notebook-wrap" id="notebook">
   <div class="spiral"></div>
   <div class="bookmarks">
-    <div class="bm active" onclick="goPage(0)">Р—Р°РїРёСЃРё</div>
-    <div class="bm" onclick="goPage(1)">РўРµС…РєР°СЂС‚С‹</div>
-    <div class="bm" onclick="goPage(2)">Р¤РёРЅР°РЅСЃС‹</div>
-    <div class="bm" onclick="goPage(3)">РџСЂР°Р№СЃС‹</div>
-    <div class="bm" onclick="goPage(4)">РЎРІРѕРё Р»РёСЃС‚С‹</div>
-    <div class="bm" onclick="goPage(5)">РќР°СЃС‚СЂРѕР№РєРё</div>
+    <div class="bm active" onclick="goPage(0)">Записи</div>
+    <div class="bm" onclick="goPage(1)">Техкарты</div>
+    <div class="bm" onclick="goPage(2)">Финансы</div>
+    <div class="bm" onclick="goPage(3)">Прайсы</div>
+    <div class="bm" onclick="goPage(4)">Свои листы</div>
+    <div class="bm" onclick="goPage(5)">Настройки</div>
   </div>
   <div class="paper-sheet" id="sheet"></div>
   <div class="page-footer">
-    <button class="turn-btn" onclick="turnPage(-1)">в—Ђ РќР°Р·Р°Рґ</button>
-    <span id="pageIndicator" style="font-size:12px;font-weight:700;color:var(--muted)">РЎС‚СЂ. 1 РёР· 6</span>
-    <button class="turn-btn" onclick="turnPage(1)">Р’РїРµСЂС‘Рґ в–¶</button>
+    <button class="turn-btn" onclick="turnPage(-1)">◀ Назад</button>
+    <span id="pageIndicator" style="font-size:12px;font-weight:700;color:var(--muted)">Стр. 1 из 6</span>
+    <button class="turn-btn" onclick="turnPage(1)">Вперёд ▶</button>
   </div>
 </div>
 <div class="modal" id="modalRoot" onclick="if(event.target===this) closeModal()">
@@ -203,10 +203,10 @@ let db = JSON.parse(localStorage.getItem(DB_KEY) || "null") || {
   clients: [],
   bookings: [],
   finance: [],
-  customSheets: [{ id: "s_1", title: "Р›РёСЃС‚ 1", img: "", texts: [] }]
+  customSheets: [{ id: "s_1", title: "Лист 1", img: "", texts: [] }]
 };
 if (!db.customSheets || !db.customSheets.length) {
-  db.customSheets = [{ id: "s_1", title: "Р›РёСЃС‚ 1", img: "", texts: [] }];
+  db.customSheets = [{ id: "s_1", title: "Лист 1", img: "", texts: [] }];
 }
 
 let pageIdx = 0;
@@ -215,30 +215,30 @@ let finMode = "day";
 
 function saveDB() {
   try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-  catch { alert("РџР°РјСЏС‚СЊ Р·Р°РїРѕР»РЅРµРЅР°! РЎРєР°С‡Р°Р№С‚Рµ СЂРµР·РµСЂРІРЅСѓСЋ РєРѕРїРёСЋ РЅР° 5-Р№ СЃС‚СЂР°РЅРёС†Рµ."); }
+  catch { alert("Память заполнена! Скачайте резервную копию на 5-й странице."); }
 }
 
 function openModal(html) { document.getElementById("modalBody").innerHTML = html; document.getElementById("modalRoot").classList.add("open"); }
 function closeModal() { const m = document.getElementById("modalRoot"); m.classList.remove("open"); }
 
 const DEFAULT_PRICES = [
-  { s: "РЎС‚СЂРёР¶РєР° Р¶РµРЅСЃРєР°СЏ (РіСѓСЃС‚. +)", p: "1000вЂ“1200" },
-  { s: "РЎС‚СЂРёР¶РєР° РјСѓР¶СЃРє. / РґРµС‚СЃРє. (РґРѕ 7 Р»РµС‚)", p: "700вЂ“500" },
-  { s: "РџРѕРґСЂР°РІРЅРёРІР°РЅРёРµ / РЅР° СЃСѓС…РёРµ РєРѕРЅС†С‹", p: "500вЂ“800 / 200" },
-  { s: "РћРєСЂР°С€РёРІ-Рµ Р±СЂРѕРІ. / СЂРµСЃРЅ.", p: "300 / 300" },
-  { s: "РћС„РѕСЂРјР». Р±СЂРѕРІРµР№", p: "400" },
-  { s: "РЈРєР»Р°РґРєР° (РјС‹С‚СЊС‘, СЃСѓС€РєР°, СЃС‚Р°Р№Р».) РїРѕРІСЃРµРґРЅРµРІ.", p: "700" },
-  { s: "РћРєСЂР°С€РёРІР°РЅРёРµ 1 С‚РѕРЅ РєРѕСЂ / СЃСЂ / РґР» (1500/2000-2500/3000)", p: "1500 / 2500 / 3000" },
-  { s: "РљРѕР»РѕСЂРёСЂРѕРІР°РЅРёРµ / СЃР»РѕР¶РЅРѕРµ РѕРєСЂ.", p: "5500вЂ“6000" },
-  { s: "Air touch", p: "РѕС‚ 7000 РґРѕ 10 000" },
-  { s: "В«Р’С‹С…РѕРґ РёР· С‡С‘СЂРЅРѕРіРѕВ»", p: "РѕС‚ 10 000 РґРѕ 35 000" },
-  { s: "РљРѕРЅС‚СѓСЂРёРЅРі", p: "РѕС‚ 1500 РґРѕ 3000" },
-  { s: "РћРєСЂР°С€РёРІ-Рµ РєРѕСЂРЅРµР№ (РґРѕ 4вЂ“5 СЃРј)", p: "1200" },
-  { s: "РћСЃРІРµС‚Р»РµРЅРёРµ РєРѕСЂРЅРµР№ (РґРѕ 4 СЃРј)", p: "1500" },
-  { s: "РўРѕС‚Р°Р» Р±Р»РѕРЅРґ РєРѕСЂРѕС‚РєРёРµ / СЃСЂ / РґР»", p: "2000 / 3500 / 7000" },
-  { s: "РњРµР»РёСЂРѕРІР°РЅРёРµ + С‚РѕРЅРёСЂ (РєР»Р°СЃСЃРёРєР°)", p: "4000 / 5000" },
-  { s: "РЈРєР»Р°РґРєР° В«Р’РѕР»РЅР°В»", p: "500" },
-  { s: "РњС‹С‚СЊРµ РіРѕР»РѕРІС‹", p: "200" }
+  { s: "Стрижка женская (густ. +)", p: "1000–1200" },
+  { s: "Стрижка мужск. / детск. (до 7 лет)", p: "700–500" },
+  { s: "Подравнивание / на сухие концы", p: "500–800 / 200" },
+  { s: "Окрашив-е бров. / ресн.", p: "300 / 300" },
+  { s: "Оформл. бровей", p: "400" },
+  { s: "Укладка (мытьё, сушка, стайл.) повседнев.", p: "700" },
+  { s: "Окрашивание 1 тон кор / ср / дл (1500/2000-2500/3000)", p: "1500 / 2500 / 3000" },
+  { s: "Колорирование / сложное окр.", p: "5500–6000" },
+  { s: "Air touch", p: "от 7000 до 10 000" },
+  { s: "«Выход из чёрного»", p: "от 10 000 до 35 000" },
+  { s: "Контуринг", p: "от 1500 до 3000" },
+  { s: "Окрашив-е корней (до 4–5 см)", p: "1200" },
+  { s: "Осветление корней (до 4 см)", p: "1500" },
+  { s: "Тотал блонд короткие / ср / дл", p: "2000 / 3500 / 7000" },
+  { s: "Мелирование + тонир (классика)", p: "4000 / 5000" },
+  { s: "Укладка «Волна»", p: "500" },
+  { s: "Мытье головы", p: "200" }
 ];
 if (!db.prices || !db.prices.length) { db.prices = JSON.parse(JSON.stringify(DEFAULT_PRICES)); }
 let priceEditMode = false;
@@ -251,7 +251,7 @@ function goPage(idx, dir = 1) {
     pageIdx = idx;
     if (pageIdx !== 3) priceEditMode = false;
     document.querySelectorAll(".bm").forEach((b, i) => b.classList.toggle("active", i === pageIdx));
-    document.getElementById("pageIndicator").textContent = `РЎС‚СЂ. ${pageIdx + 1} РёР· 6`;
+    document.getElementById("pageIndicator").textContent = `Стр. ${pageIdx + 1} из 6`;
     renderCurrentPage();
     sheet.classList.remove("flip-next", "flip-prev", "enter-next", "enter-prev");
     void sheet.offsetWidth;
@@ -295,21 +295,21 @@ function renderPricePage() {
       return `<div class="row" style="margin-bottom:6px;background:rgba(255,255,255,0.75);padding:5px;border-radius:8px;border:1px dashed #64748b">
         <input style="flex:2;margin:0;padding:6px 8px;font-size:14px" value="${item.s.replace(/"/g, '&quot;')}" onchange="db.prices[${idx}].s=this.value;saveDB()">
         <input style="flex:1;margin:0;padding:6px 8px;font-size:14px;font-weight:700" value="${item.p.replace(/"/g, '&quot;')}" onchange="db.prices[${idx}].p=this.value;saveDB()">
-        <button class="btn btn-red btn-sm" onclick="db.prices.splice(${idx},1);saveDB();renderPricePage()">Г—</button>
+        <button class="btn btn-red btn-sm" onclick="db.prices.splice(${idx},1);saveDB();renderPricePage()">×</button>
       </div>`;
     }
   }).join("");
 
   document.getElementById("sheet").innerHTML = `
     <h2 style="border-bottom:2px solid #2563eb;margin-bottom:6px">
-      <span style="color:#2563eb;letter-spacing:1.5px;font-weight:800">РџР РђР™РЎ</span>
+      <span style="color:#2563eb;letter-spacing:1.5px;font-weight:800">ПРАЙС</span>
       <button class="btn btn-sm ${priceEditMode ? 'btn-green' : 'btn-soft'}" onclick="priceEditMode=!priceEditMode;saveDB();renderPricePage()">
-        ${priceEditMode ? 'Р“РѕС‚РѕРІРѕ' : 'РР·РјРµРЅРёС‚СЊ'}
+        ${priceEditMode ? 'Готово' : 'Изменить'}
       </button>
     </h2>
     <div style="background:transparent">
       ${rows}
-      ${priceEditMode ? `<button class="btn btn-soft btn-full" style="margin-top:10px" onclick="db.prices.push({s:'РќРѕРІР°СЏ СѓСЃР»СѓРіР°',p:'1000'});saveDB();renderPricePage()">+ Р”РѕР±Р°РІРёС‚СЊ СѓСЃР»СѓРіСѓ</button>` : ''}
+      ${priceEditMode ? `<button class="btn btn-soft btn-full" style="margin-top:10px" onclick="db.prices.push({s:'Новая услуга',p:'1000'});saveDB();renderPricePage()">+ Добавить услугу</button>` : ''}
     </div>
   `;
 }
@@ -317,41 +317,41 @@ function renderPricePage() {
 function renderBookingsPage() {
   const list = db.bookings.filter(b => b.date === selectedDate).sort((a, b) => a.time.localeCompare(b.time));
   document.getElementById("sheet").innerHTML = `
-    <h2><span>Р—Р°РїРёСЃРё РєР»РёРµРЅС‚РѕРІ</span><button class="btn btn-sm" onclick="openNewBooking()">+ Р—Р°РїРёСЃР°С‚СЊ</button></h2>
+    <h2><span>Записи клиентов</span><button class="btn btn-sm" onclick="openNewBooking()">+ Записать</button></h2>
     <div class="note-card between">
-      <b>Р”Р°С‚Р° Р»РёСЃС‚Р°:</b>
-      <input type="text" placeholder="Р”Р”.РњРњ.Р“Р“Р“Р“" value="${selectedDate}" style="width:auto;margin:0" onchange="selectedDate=this.value;renderBookingsPage()">
+      <b>Дата листа:</b>
+      <input type="text" placeholder="ДД.ММ.ГГГГ" value="${selectedDate}" style="width:auto;margin:0" onchange="selectedDate=this.value;renderBookingsPage()">
     </div>
     ${list.length ? list.map(b => {
       const cl = db.clients.find(c => c.id === b.clientId);
       const name = cl ? cl.name : b.clientName;
       const done = b.status === "done";
       return `<div class="note-card">
-        <div class="between"><b>${b.time} вЂ” ${name}</b><span style="font-size:12px;font-weight:700;color:${done?'var(--green)':'var(--accent)'}">${done?'Р’С‹РїРѕР»РЅРµРЅРѕ':'Р—Р°РїРёСЃР°РЅ'}</span></div>
-        <div style="font-size:14px;margin:4px 0">${b.service} вЂў <b>${b.price} ${curSym()}</b></div>
+        <div class="between"><b>${b.time} — ${name}</b><span style="font-size:12px;font-weight:700;color:${done?'var(--green)':'var(--accent)'}">${done?'Выполнено':'Записан'}</span></div>
+        <div style="font-size:14px;margin:4px 0">${b.service} • <b>${b.price} ${curSym()}</b></div>
         <div class="row" style="margin-top:6px">
-          ${!done ? `<button class="btn btn-green btn-sm" onclick="finishBooking('${b.id}')">Р“РѕС‚РѕРІРѕ (+${b.price} ${curSym()})</button>` : ''}
-          ${cl ? `<button class="btn btn-soft btn-sm" onclick="openClientCardModal('${cl.id}')">РўРµС…РєР°СЂС‚Р°</button>` : ''}
-          <button class="btn btn-red btn-sm" onclick="delBooking('${b.id}')">РЈРґР°Р»РёС‚СЊ</button>
+          ${!done ? `<button class="btn btn-green btn-sm" onclick="finishBooking('${b.id}')">Готово (+${b.price} ${curSym()})</button>` : ''}
+          ${cl ? `<button class="btn btn-soft btn-sm" onclick="openClientCardModal('${cl.id}')">Техкарта</button>` : ''}
+          <button class="btn btn-red btn-sm" onclick="delBooking('${b.id}')">Удалить</button>
         </div>
       </div>`;
-    }).join("") : `<div class="note-card" style="text-align:center;color:var(--muted)">РќР° СЌС‚РѕС‚ РґРµРЅСЊ Р·Р°РїРёСЃРµР№ РїРѕРєР° РЅРµС‚</div>`}
+    }).join("") : `<div class="note-card" style="text-align:center;color:var(--muted)">На этот день записей пока нет</div>`}
   `;
 }
 
 function openNewBooking() {
   const opts = db.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
   openModal(`
-    <h3 style="margin-top:0">РќРѕРІР°СЏ Р·Р°РїРёСЃСЊ</h3>
-    <label>Р’С‹Р±СЂР°С‚СЊ РєР»РёРµРЅС‚Р°</label><select id="nbCid"><option value="">-- РќРѕРІС‹Р№ РєР»РёРµРЅС‚ --</option>${opts}</select>
-    <label>РР»Рё РёРјСЏ РЅРѕРІРѕРіРѕ РєР»РёРµРЅС‚Р°</label><input id="nbName" placeholder="РђРЅРЅР°">
+    <h3 style="margin-top:0">Новая запись</h3>
+    <label>Выбрать клиента</label><select id="nbCid"><option value="">-- Новый клиент --</option>${opts}</select>
+    <label>Или имя нового клиента</label><input id="nbName" placeholder="Анна">
     <div class="row">
-      <div style="flex:1"><label>Р”Р°С‚Р°</label><input type="text" id="nbDate" placeholder="Р”Р”.РњРњ.Р“Р“Р“Р“" value="${selectedDate}"></div>
-      <div style="flex:1"><label>Р’СЂРµРјСЏ</label><input type="time" id="nbTime" value="10:00"></div>
+      <div style="flex:1"><label>Дата</label><input type="text" id="nbDate" placeholder="ДД.ММ.ГГГГ" value="${selectedDate}"></div>
+      <div style="flex:1"><label>Время</label><input type="time" id="nbTime" value="10:00"></div>
     </div>
-    <label>РџСЂРѕС†РµРґСѓСЂР°</label><input id="nbSrv" placeholder="РћРєСЂР°С€РёРІР°РЅРёРµ / РЎС‚СЂРёР¶РєР°">
-    <label>Р¦РµРЅР° (${curSym()})</label><input type="number" id="nbPrice" placeholder="3500">
-    <button class="btn btn-full" onclick="saveNewBooking()">Р—Р°РїРёСЃР°С‚СЊ</button>
+    <label>Процедура</label><input id="nbSrv" placeholder="Окрашивание / Стрижка">
+    <label>Цена (${curSym()})</label><input type="number" id="nbPrice" placeholder="3500">
+    <button class="btn btn-full" onclick="saveNewBooking()">Записать</button>
   `);
 }
 
@@ -363,10 +363,10 @@ function saveNewBooking() {
     db.clients.push(nc); cid = nc.id;
   }
   db.bookings.push({
-    id: "b_" + Date.now(), clientId: cid, clientName: cname || "РљР»РёРµРЅС‚",
+    id: "b_" + Date.now(), clientId: cid, clientName: cname || "Клиент",
     date: document.getElementById("nbDate").value || selectedDate,
     time: document.getElementById("nbTime").value || "10:00",
-    service: document.getElementById("nbSrv").value || "РћРєСЂР°С€РёРІР°РЅРёРµ",
+    service: document.getElementById("nbSrv").value || "Окрашивание",
     price: Number(document.getElementById("nbPrice").value) || 0, status: "plan"
   });
   saveDB(); closeModal(); renderCurrentPage();
@@ -387,33 +387,33 @@ let imgAfter = "";
 function renderClientsPage() {
   const list = db.clients.filter(c => c.name.toLowerCase().includes(clientSearchQ.toLowerCase()) || (c.phone || "").includes(clientSearchQ));
   document.getElementById("sheet").innerHTML = `
-    <h2><span>РўРµС…РєР°СЂС‚С‹ РєР»РёРµРЅС‚РѕРІ</span><button class="btn btn-sm" onclick="openAddClient()">+ РљР»РёРµРЅС‚</button></h2>
-    <input type="search" value="${clientSearchQ}" placeholder="РќР°Р№С‚Рё РєР»РёРµРЅС‚Р°..." oninput="clientSearchQ=this.value;renderClientsPage()">
+    <h2><span>Техкарты клиентов</span><button class="btn btn-sm" onclick="openAddClient()">+ Клиент</button></h2>
+    <input type="search" value="${clientSearchQ}" placeholder="Найти клиента..." oninput="clientSearchQ=this.value;renderClientsPage()">
     ${list.length ? list.map(c => `
       <div class="note-card">
         <div class="between">
-          <div><b>${c.name}</b><div style="font-size:13px;color:var(--muted)">${c.phone || 'Р‘РµР· С‚РµР»РµС„РѕРЅР°'} вЂў РћРєСЂР°С€РёРІР°РЅРёР№: ${(c.cards||[]).length}</div></div>
-          ${c.phone ? `<a class="btn btn-green btn-sm" style="text-decoration:none" href="tel:${c.phone}">РџРѕР·РІРѕРЅРёС‚СЊ</a>` : ''}
+          <div><b>${c.name}</b><div style="font-size:13px;color:var(--muted)">${c.phone || 'Без телефона'} • Окрашиваний: ${(c.cards||[]).length}</div></div>
+          ${c.phone ? `<a class="btn btn-green btn-sm" style="text-decoration:none" href="tel:${c.phone}">Позвонить</a>` : ''}
         </div>
         <div class="row" style="margin-top:8px">
-          <button class="btn btn-soft btn-sm btn-full" onclick="openClientCardModal('${c.id}')">РћС‚РєСЂС‹С‚СЊ С‚РµС…РєР°СЂС‚С‹</button>
-          <button class="btn btn-red btn-sm" onclick="delClient('${c.id}')">Г—</button>
+          <button class="btn btn-soft btn-sm btn-full" onclick="openClientCardModal('${c.id}')">Открыть техкарты</button>
+          <button class="btn btn-red btn-sm" onclick="delClient('${c.id}')">×</button>
         </div>
       </div>
-    `).join("") : `<div class="note-card" style="text-align:center;color:var(--muted)">РџРѕРєР° РЅРµС‚ РєР»РёРµРЅС‚РѕРІ</div>`}
+    `).join("") : `<div class="note-card" style="text-align:center;color:var(--muted)">Пока нет клиентов</div>`}
   `;
 }
 
 function openAddClient() {
-  openModal(`<h3 style="margin-top:0">РќРѕРІС‹Р№ РєР»РёРµРЅС‚</h3><label>РРјСЏ</label><input id="ncName" placeholder="Р•Р»РµРЅР°"><label>РўРµР»РµС„РѕРЅ</label><input type="tel" id="ncPhone" placeholder="+7 900 000-00-00"><button class="btn btn-full" onclick="saveAddClient()">РЎРѕС…СЂР°РЅРёС‚СЊ</button>`);
+  openModal(`<h3 style="margin-top:0">Новый клиент</h3><label>Имя</label><input id="ncName" placeholder="Елена"><label>Телефон</label><input type="tel" id="ncPhone" placeholder="+7 900 000-00-00"><button class="btn btn-full" onclick="saveAddClient()">Сохранить</button>`);
 }
 function saveAddClient() {
   const name = document.getElementById("ncName").value.trim();
-  if (!name) return alert("Р’РІРµРґРёС‚Рµ РёРјСЏ");
+  if (!name) return alert("Введите имя");
   db.clients.push({ id: "c_" + Date.now(), name, phone: document.getElementById("ncPhone").value.trim(), cards: [] });
   saveDB(); closeModal(); renderClientsPage();
 }
-function delClient(id) { if (confirm("РЈРґР°Р»РёС‚СЊ РєР»РёРµРЅС‚Р°?")) { db.clients = db.clients.filter(c => c.id !== id); saveDB(); renderClientsPage(); } }
+function delClient(id) { if (confirm("Удалить клиента?")) { db.clients = db.clients.filter(c => c.id !== id); saveDB(); renderClientsPage(); } }
 
 function loadPhoto(inp, slot) {
   const f = inp.files;
@@ -441,35 +441,35 @@ function openClientCardModal(cid) {
   imgBefore = ""; imgAfter = "";
   const history = (cl.cards || []).slice().reverse().map(tc => `
     <div class="note-card">
-      <div class="between"><b>${tc.date}</b><span style="font-size:12px;color:var(--accent);font-weight:700">Р‘Р°Р·Р°: ${tc.base||'-'} | РЎРµРґРёРЅР°: ${tc.gray||'0%'}</span></div>
-      <div style="font-size:14px;margin-top:4px"><b>Р¤РѕСЂРјСѓР»Р° РєСЂР°СЃРёС‚РµР»СЏ:</b> ${tc.formula||'-'}</div>
-      <div style="font-size:14px"><b>РћРєСЃРёРґ:</b> ${tc.oxide||'-'} | <b>Р’С‹РґРµСЂР¶РєР°:</b> ${tc.time||'-'} РјРёРЅ</div>
+      <div class="between"><b>${tc.date}</b><span style="font-size:12px;color:var(--accent);font-weight:700">База: ${tc.base||'-'} | Седина: ${tc.gray||'0%'}</span></div>
+      <div style="font-size:14px;margin-top:4px"><b>Формула красителя:</b> ${tc.formula||'-'}</div>
+      <div style="font-size:14px"><b>Оксид:</b> ${tc.oxide||'-'} | <b>Выдержка:</b> ${tc.time||'-'} мин</div>
       ${tc.note ? `<div style="font-size:13px;color:var(--muted);margin-top:3px">${tc.note}</div>` : ''}
-      ${(tc.photoBefore || tc.photoAfter) ? `<div class="photo-grid">${tc.photoBefore ? `<div class="photo-box">Р”Рѕ<img src="${tc.photoBefore}"></div>` : '<div></div>'}${tc.photoAfter ? `<div class="photo-box">РџРѕСЃР»Рµ<img src="${tc.photoAfter}"></div>` : '<div></div>'}</div>` : ''}
+      ${(tc.photoBefore || tc.photoAfter) ? `<div class="photo-grid">${tc.photoBefore ? `<div class="photo-box">До<img src="${tc.photoBefore}"></div>` : '<div></div>'}${tc.photoAfter ? `<div class="photo-box">После<img src="${tc.photoAfter}"></div>` : '<div></div>'}</div>` : ''}
     </div>
   `).join("");
 
   openModal(`
-    <h3 style="margin-top:0">РўРµС…РєР°СЂС‚Р°: ${cl.name}</h3>
+    <h3 style="margin-top:0">Техкарта: ${cl.name}</h3>
     <div class="note-card">
       <div class="row">
-        <div style="flex:1"><label>РќР°С‚СѓСЂР°Р»СЊРЅР°СЏ Р±Р°Р·Р°</label><input id="fBase" placeholder="6.0 / 7.1"></div>
-        <div style="flex:1"><label>РџСЂРѕС†РµРЅС‚ СЃРµРґРёРЅС‹</label><input id="fGray" placeholder="30%"></div>
+        <div style="flex:1"><label>Натуральная база</label><input id="fBase" placeholder="6.0 / 7.1"></div>
+        <div style="flex:1"><label>Процент седины</label><input id="fGray" placeholder="30%"></div>
       </div>
-      <label>Р¤РѕСЂРјСѓР»Р° РєСЂР°СЃРёС‚РµР»СЏ</label><textarea id="fFormula" rows="2" placeholder="Estel 7/76 (30Рі) + 8/65 (15Рі)"></textarea>
+      <label>Формула красителя</label><textarea id="fFormula" rows="2" placeholder="Estel 7/76 (30г) + 8/65 (15г)"></textarea>
       <div class="row">
-        <div style="flex:1"><label>РћРєСЃРёРґ (%)</label><input id="fOxide" placeholder="6% (1:1)"></div>
-        <div style="flex:1"><label>Р’С‹РґРµСЂР¶РєР° (РјРёРЅ)</label><input id="fTime" placeholder="35"></div>
+        <div style="flex:1"><label>Оксид (%)</label><input id="fOxide" placeholder="6% (1:1)"></div>
+        <div style="flex:1"><label>Выдержка (мин)</label><input id="fTime" placeholder="35"></div>
       </div>
-      <label>Р—Р°РјРµС‚РєРё</label><input id="fNote" placeholder="РљРѕРјРјРµРЅС‚Р°СЂРёР№">
+      <label>Заметки</label><input id="fNote" placeholder="Комментарий">
       <div class="photo-grid">
-        <label class="photo-box" style="cursor:pointer">Р¤РѕС‚Рѕ Р”Рћ<input type="file" accept="image/*" style="display:none" onchange="loadPhoto(this,'before')"><img id="pBefore"></label>
-        <label class="photo-box" style="cursor:pointer">Р¤РѕС‚Рѕ РџРћРЎР›Р•<input type="file" accept="image/*" style="display:none" onchange="loadPhoto(this,'after')"><img id="pAfter"></label>
+        <label class="photo-box" style="cursor:pointer">Фото ДО<input type="file" accept="image/*" style="display:none" onchange="loadPhoto(this,'before')"><img id="pBefore"></label>
+        <label class="photo-box" style="cursor:pointer">Фото ПОСЛЕ<input type="file" accept="image/*" style="display:none" onchange="loadPhoto(this,'after')"><img id="pAfter"></label>
       </div>
-      <button class="btn btn-full" style="margin-top:10px" onclick="saveTechEntry('${cl.id}')">Р—Р°РїРёСЃР°С‚СЊ РІ РєР°СЂС‚Сѓ</button>
+      <button class="btn btn-full" style="margin-top:10px" onclick="saveTechEntry('${cl.id}')">Записать в карту</button>
     </div>
-    <h4>РСЃС‚РѕСЂРёСЏ РѕРєСЂР°С€РёРІР°РЅРёР№</h4>
-    ${history || '<div style="color:var(--muted)">Р—Р°РїРёСЃРµР№ РїРѕРєР° РЅРµС‚</div>'}
+    <h4>История окрашиваний</h4>
+    ${history || '<div style="color:var(--muted)">Записей пока нет</div>'}
   `);
 }
 
@@ -488,8 +488,8 @@ function saveTechEntry(cid) {
 }let finFilter = ruToday();
 function renderFinancePage() {
   const picker = finMode === "all"
-    ? `<span style="font-size:13px;font-weight:700;color:var(--muted)">Р’СЃРµ Р·Р°РїРёСЃРё (${db.finance.length})</span>`
-    : `<input type="text" value="${finFilter}" placeholder="${finMode==='day'?'Р”Р”.РњРњ.Р“Р“Р“Р“':finMode==='month'?'РњРњ.Р“Р“Р“Р“':'Р“Р“Р“Р“'}" style="width:112px;margin:0;text-align:center" onchange="finFilter=this.value.trim();renderFinancePage()">`;
+    ? `<span style="font-size:13px;font-weight:700;color:var(--muted)">Все записи (${db.finance.length})</span>`
+    : `<input type="text" value="${finFilter}" placeholder="${finMode==='day'?'ДД.ММ.ГГГГ':finMode==='month'?'ММ.ГГГГ':'ГГГГ'}" style="width:112px;margin:0;text-align:center" onchange="finFilter=this.value.trim();renderFinancePage()">`;
 
   const items = finMode === "all" || !finFilter
     ? db.finance
@@ -500,13 +500,13 @@ function renderFinancePage() {
 
   const cats = {};
   items.filter(f => f.type === "expense").forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
-  const catBox = Object.keys(cats).length ? `<div class="note-card"><b>Р Р°СЃС…РѕРґС‹ РїРѕ СЃС‚Р°С‚СЊСЏРј:</b>` +
+  const catBox = Object.keys(cats).length ? `<div class="note-card"><b>Расходы по статьям:</b>` +
     Object.entries(cats).map(([k, v]) => `<div class="between" style="font-size:14px;margin-top:4px"><span>${k}</span><b style="color:var(--red)">-${v} ${curSym()}</b></div>`).join("") + `</div>` : "";
 
   let yearTable = "";
   if (finMode === "year") {
-    const mNames = ["РЇРЅРІР°СЂСЊ","Р¤РµРІСЂР°Р»СЊ","РњР°СЂС‚","РђРїСЂРµР»СЊ","РњР°Р№","РСЋРЅСЊ","РСЋР»СЊ","РђРІРіСѓСЃС‚","РЎРµРЅС‚СЏР±СЂСЊ","РћРєС‚СЏР±СЂСЊ","РќРѕСЏР±СЂСЊ","Р”РµРєР°Р±СЂСЊ"];
-    yearTable = `<div class="note-card"><b>Р“РѕРґРѕРІРѕР№ РѕС‚С‡С‘С‚ (${finFilter}):</b>` + mNames.map((mn, i) => {
+    const mNames = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+    yearTable = `<div class="note-card"><b>Годовой отчёт (${finFilter}):</b>` + mNames.map((mn, i) => {
       const mk = `${String(i + 1).padStart(2, "0")}.${finFilter}`;
       const mi = db.finance.filter(f => f.type === "income" && f.date.endsWith(mk)).reduce((s, x) => s + x.amount, 0);
       const me = db.finance.filter(f => f.type === "expense" && f.date.endsWith(mk)).reduce((s, x) => s + x.amount, 0);
@@ -520,36 +520,36 @@ function renderFinancePage() {
   const walletBalance = startWallet + totalAllInc - totalAllExp;
 
   document.getElementById("sheet").innerHTML = `
-    <h2><span>Р”РѕС…РѕРґ Рё Р Р°СЃС…РѕРґ</span></h2>
+    <h2><span>Доход и Расход</span></h2>
     <div class="note-card between" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%);border:1.5px solid #93c5fd">
       <div>
-        <div style="font-size:12px;font-weight:700;color:#1d4ed8">РљРћРЁР•Р›РЃРљ (Р’РЎР•Р“Рћ Р”Р•РќР•Р“ Р§РРЎРўР«РњР)</div>
+        <div style="font-size:12px;font-weight:700;color:#1d4ed8">КОШЕЛЁК (ВСЕГО ДЕНЕГ ЧИСТЫМИ)</div>
         <div style="font-size:22px;font-weight:800;color:${walletBalance>=0?'#15803d':'#b91c1c'};margin-top:2px">${walletBalance} ${curSym()}</div>
-        <div style="font-size:11px;color:var(--muted)">РќР°С‡Р°Р»СЊРЅРѕ: ${startWallet} ${curSym()} | +${totalAllInc} ${curSym()} / -${totalAllExp} ${curSym()}</div>
+        <div style="font-size:11px;color:var(--muted)">Начально: ${startWallet} ${curSym()} | +${totalAllInc} ${curSym()} / -${totalAllExp} ${curSym()}</div>
       </div>
-      <button class="btn btn-soft btn-sm" onclick="editWalletStart()">Р—Р°РґР°С‚СЊ</button>
+      <button class="btn btn-soft btn-sm" onclick="editWalletStart()">Задать</button>
     </div>
     <div class="row" style="margin-bottom:8px">
-      <button class="btn btn-sm ${finMode==='day'?'':'btn-soft'}" onclick="finMode='day';finFilter=ruToday();renderFinancePage()">Р”РµРЅСЊ</button>
-      <button class="btn btn-sm ${finMode==='month'?'':'btn-soft'}" onclick="finMode='month';finFilter=ruToday().slice(3);renderFinancePage()">РњРµСЃСЏС†</button>
-      <button class="btn btn-sm ${finMode==='year'?'':'btn-soft'}" onclick="finMode='year';finFilter=ruToday().slice(6);renderFinancePage()">Р“РѕРґ</button>
-      <button class="btn btn-sm ${finMode==='all'?'':'btn-soft'}" onclick="finMode='all';renderFinancePage()">Р’СЃРµ</button>
+      <button class="btn btn-sm ${finMode==='day'?'':'btn-soft'}" onclick="finMode='day';finFilter=ruToday();renderFinancePage()">День</button>
+      <button class="btn btn-sm ${finMode==='month'?'':'btn-soft'}" onclick="finMode='month';finFilter=ruToday().slice(3);renderFinancePage()">Месяц</button>
+      <button class="btn btn-sm ${finMode==='year'?'':'btn-soft'}" onclick="finMode='year';finFilter=ruToday().slice(6);renderFinancePage()">Год</button>
+      <button class="btn btn-sm ${finMode==='all'?'':'btn-soft'}" onclick="finMode='all';renderFinancePage()">Все</button>
       <div style="margin-left:auto">${picker}</div>
     </div>
     <div class="note-card between" style="text-align:center">
-      <div><small>Р”РѕС…РѕРґ</small><div style="color:var(--green);font-weight:700">+${inc} ${curSym()}</div></div>
-      <div><small>Р Р°СЃС…РѕРґ</small><div style="color:var(--red);font-weight:700">-${exp} ${curSym()}</div></div>
-      <div><small>Р§РёСЃС‚С‹РјРё</small><div style="color:${prof>=0?'var(--green)':'var(--red)'};font-weight:700">${prof} ${curSym()}</div></div>
+      <div><small>Доход</small><div style="color:var(--green);font-weight:700">+${inc} ${curSym()}</div></div>
+      <div><small>Расход</small><div style="color:var(--red);font-weight:700">-${exp} ${curSym()}</div></div>
+      <div><small>Чистыми</small><div style="color:${prof>=0?'var(--green)':'var(--red)'};font-weight:700">${prof} ${curSym()}</div></div>
     </div>
     <div class="row" style="margin-bottom:10px">
-      <button class="btn btn-green btn-full" onclick="openFinEntry('income')">+ Р”РѕС…РѕРґ</button>
-      <button class="btn btn-red btn-full" onclick="openFinEntry('expense')">- Р Р°СЃС…РѕРґ</button>
+      <button class="btn btn-green btn-full" onclick="openFinEntry('income')">+ Доход</button>
+      <button class="btn btn-red btn-full" onclick="openFinEntry('expense')">- Расход</button>
     </div>
     ${catBox}${yearTable}
     ${items.slice().reverse().map(f => `
       <div class="note-card between">
-        <div><b>${f.category}</b><div style="font-size:12px;color:var(--muted)">${f.date} ${f.note ? 'вЂў ' + f.note : ''}</div></div>
-        <div class="row"><b style="color:${f.type==='income'?'var(--green)':'var(--red)'}">${f.type==='income'?'+':'-'}${f.amount} ${curSym()}</b><button class="btn btn-red btn-sm" onclick="delFin('${f.id}')">Г—</button></div>
+        <div><b>${f.category}</b><div style="font-size:12px;color:var(--muted)">${f.date} ${f.note ? '• ' + f.note : ''}</div></div>
+        <div class="row"><b style="color:${f.type==='income'?'var(--green)':'var(--red)'}">${f.type==='income'?'+':'-'}${f.amount} ${curSym()}</b><button class="btn btn-red btn-sm" onclick="delFin('${f.id}')">×</button></div>
       </div>
     `).join("")}
   `;
@@ -557,39 +557,39 @@ function renderFinancePage() {
 function editWalletStart() {
   const cur = Number(db.walletStart) || 0;
   openModal(`
-    <h3 style="margin-top:0">РќР°С‡Р°Р»СЊРЅР°СЏ СЃСѓРјРјР° РІ РєРѕС€РµР»СЊРєРµ</h3>
-    <p style="font-size:13px;color:var(--muted);margin-top:0">РЈРєР°Р¶РёС‚Рµ, СЃРєРѕР»СЊРєРѕ РґРµРЅРµРі Р±С‹Р»Рѕ РІ РєРѕС€РµР»СЊРєРµ РґРѕ РЅР°С‡Р°Р»Р° Р·Р°РїРёСЃРµР№. Р’СЃРµ РґРѕС…РѕРґС‹ Рё СЂР°СЃС…РѕРґС‹ РёР· С‚РµС‚СЂР°РґРєРё РїСЂРёР±Р°РІСЏС‚СЃСЏ Рє СЌС‚РѕР№ СЃСѓРјРјРµ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё.</p>
-    <label>РЎРєРѕР»СЊРєРѕ Р±С‹Р»Рѕ РґРµРЅРµРі (${curSym()})</label>
+    <h3 style="margin-top:0">Начальная сумма в кошельке</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:0">Укажите, сколько денег было в кошельке до начала записей. Все доходы и расходы из тетрадки прибавятся к этой сумме автоматически.</p>
+    <label>Сколько было денег (${curSym()})</label>
     <input type="number" id="wsVal" value="${cur}" placeholder="10000">
-    <button class="btn btn-full" onclick="db.walletStart=Number(document.getElementById('wsVal').value)||0;saveDB();closeModal();renderFinancePage()">РЎРѕС…СЂР°РЅРёС‚СЊ РІ РєРѕС€РµР»С‘Рє</button>
+    <button class="btn btn-full" onclick="db.walletStart=Number(document.getElementById('wsVal').value)||0;saveDB();closeModal();renderFinancePage()">Сохранить в кошелёк</button>
   `);
 }
 function openFinEntry(type) {
   const isInc = type === "income";
   const presets = isInc
-    ? ["РћРєСЂР°С€РёРІР°РЅРёРµ", "РЎС‚СЂРёР¶РєР°", "РЈРєР»Р°РґРєР°", "РЈС…РѕРґ"]
-    : ["РљСЂР°СЃРєР°", "РћРєСЃРёРґ", "Р Р°СЃС…РѕРґРЅРёРєРё", "РђСЂРµРЅРґР° РєСЂРµСЃР»Р°", "РќР°Р»РѕРіРё", "Р РµРєР»Р°РјР°"];
+    ? ["Окрашивание", "Стрижка", "Укладка", "Уход"]
+    : ["Краска", "Оксид", "Расходники", "Аренда кресла", "Налоги", "Реклама"];
   const chips = presets.map(x => `<button type="button" class="btn btn-soft btn-sm" onclick="document.getElementById('feCat').value='${x}'">${x}</button>`).join("");
   openModal(`
-    <h3 style="margin-top:0">${isInc ? 'Р—Р°РїРёСЃСЊ РґРѕС…РѕРґР°' : 'Р—Р°РїРёСЃСЊ СЂР°СЃС…РѕРґР°'}</h3>
-    <label>Р”Р°С‚Р°</label><input type="text" id="feDate" placeholder="Р”Р”.РњРњ.Р“Р“Р“Р“" value="${ruToday()}">
-    <label>РЎС‚Р°С‚СЊСЏ (РЅР°РїРёС€РёС‚Рµ СЃРІРѕСЋ РёР»Рё РІС‹Р±РµСЂРёС‚Рµ)</label>
+    <h3 style="margin-top:0">${isInc ? 'Запись дохода' : 'Запись расхода'}</h3>
+    <label>Дата</label><input type="text" id="feDate" placeholder="ДД.ММ.ГГГГ" value="${ruToday()}">
+    <label>Статья (напишите свою или выберите)</label>
     <div class="row" style="margin:4px 0 4px">${chips}</div>
-    <input id="feCat" placeholder="${isInc ? 'РќР°РїСЂРёРјРµСЂ: РЎР»РѕР¶РЅРѕРµ РѕРєСЂР°С€РёРІР°РЅРёРµ' : 'РќР°РїСЂРёРјРµСЂ: РљСЂР°СЃРєР°, РѕРєСЃРёРґ, Р°СЂРµРЅРґР°...'}">
-    <label>РЎСѓРјРјР° (${curSym()})</label><input type="number" id="feAmt" placeholder="2500">
-    <label>Р—Р°РјРµС‚РєР°</label><input id="feNote" placeholder="РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ">
-    <button class="btn ${isInc?'btn-green':'btn-red'} btn-full" onclick="saveFinEntry('${type}')">Р—Р°РїРёСЃР°С‚СЊ</button>
+    <input id="feCat" placeholder="${isInc ? 'Например: Сложное окрашивание' : 'Например: Краска, оксид, аренда...'}">
+    <label>Сумма (${curSym()})</label><input type="number" id="feAmt" placeholder="2500">
+    <label>Заметка</label><input id="feNote" placeholder="Необязательно">
+    <button class="btn ${isInc?'btn-green':'btn-red'} btn-full" onclick="saveFinEntry('${type}')">Записать</button>
   `);
 }
 function saveFinEntry(type) {
   const amt = Number(document.getElementById("feAmt").value) || 0;
-  if (!amt) return alert("РЈРєР°Р¶РёС‚Рµ СЃСѓРјРјСѓ");
+  if (!amt) return alert("Укажите сумму");
   const dVal = (document.getElementById("feDate").value || "").trim() || ruToday();
   if (type === "income") playCoinSound(); db.finance.push({
     id: "f_" + Date.now(),
     type,
     date: dVal,
-    category: (document.getElementById("feCat").value || "").trim() || (type === "income" ? "РћРєСЂР°С€РёРІР°РЅРёРµ" : "Р Р°СЃС…РѕРґ"),
+    category: (document.getElementById("feCat").value || "").trim() || (type === "income" ? "Окрашивание" : "Расход"),
     amount: amt,
     note: (document.getElementById("feNote").value || "").trim()
   });
@@ -613,40 +613,40 @@ function renderCustomSheetsPage() {
   const sheetSelect = db.customSheets.map((s, i) => `<option value="${i}" ${i===activeSheetIdx?'selected':''}>${s.title} (${i+1}/${db.customSheets.length})</option>`).join("");
 
   document.getElementById("sheet").innerHTML = `
-    <h2><span>РЎРІРѕРё Р»РёСЃС‚С‹</span><button class="btn btn-sm" onclick="addCustomSheet()">+ РќРѕРІС‹Р№ Р»РёСЃС‚</button></h2>
+    <h2><span>Свои листы</span><button class="btn btn-sm" onclick="addCustomSheet()">+ Новый лист</button></h2>
     <div class="row" style="margin-bottom:8px">
       <select style="flex:1;margin:0" onchange="activeSheetIdx=Number(this.value);renderCustomSheetsPage()">${sheetSelect}</select>
-      <button class="btn btn-soft btn-sm" onclick="renameCustomSheet()">РРјСЏ</button>
-      ${db.customSheets.length > 1 ? `<button class="btn btn-red btn-sm" onclick="deleteCustomSheet()">Г—</button>` : ''}
+      <button class="btn btn-soft btn-sm" onclick="renameCustomSheet()">Имя</button>
+      ${db.customSheets.length > 1 ? `<button class="btn btn-red btn-sm" onclick="deleteCustomSheet()">×</button>` : ''}
     </div>
 
     <div class="note-card" style="padding:8px">
       <div class="row" style="margin-bottom:6px">
-        <button class="btn btn-sm ${drawTool==='pencil'?'btn-active':'btn-soft'}" onclick="setDrawTool('pencil')">РљР°СЂР°РЅРґР°С€</button>
-        <button class="btn btn-sm ${drawTool==='marker'?'btn-active':'btn-soft'}" onclick="setDrawTool('marker')">РњР°СЂРєРµСЂ</button>
-        <button class="btn btn-sm ${drawTool==='ruler'?'btn-active':'btn-soft'}" onclick="setDrawTool('ruler')">Р›РёРЅРµР№РєР°</button>
-        <button class="btn btn-sm ${drawTool==='text'?'btn-active':'btn-soft'}" onclick="setDrawTool('text')">РўРµРєСЃС‚</button>
-        <label class="btn btn-sm ${drawTool==='photo'?'btn-active':'btn-soft'}" style="margin:0;cursor:pointer">Р¤РѕС‚Рѕ<input type="file" accept="image/*" style="display:none" onchange="pickSheetPhoto(this)"></label>
-        <button class="btn btn-sm ${drawTool==='eraser'?'btn-active':'btn-soft'}" onclick="setDrawTool('eraser')">Р›Р°СЃС‚РёРє</button>
+        <button class="btn btn-sm ${drawTool==='pencil'?'btn-active':'btn-soft'}" onclick="setDrawTool('pencil')">Карандаш</button>
+        <button class="btn btn-sm ${drawTool==='marker'?'btn-active':'btn-soft'}" onclick="setDrawTool('marker')">Маркер</button>
+        <button class="btn btn-sm ${drawTool==='ruler'?'btn-active':'btn-soft'}" onclick="setDrawTool('ruler')">Линейка</button>
+        <button class="btn btn-sm ${drawTool==='text'?'btn-active':'btn-soft'}" onclick="setDrawTool('text')">Текст</button>
+        <label class="btn btn-sm ${drawTool==='photo'?'btn-active':'btn-soft'}" style="margin:0;cursor:pointer">Фото<input type="file" accept="image/*" style="display:none" onchange="pickSheetPhoto(this)"></label>
+        <button class="btn btn-sm ${drawTool==='eraser'?'btn-active':'btn-soft'}" onclick="setDrawTool('eraser')">Ластик</button>
       </div>
       <div class="row" style="font-size:12px">
-        <label style="margin:0">Р¦РІРµС‚:</label>
+        <label style="margin:0">Цвет:</label>
         <input type="color" value="${drawColor}" style="width:34px;height:26px;padding:0;margin:0;border:none" onchange="drawColor=this.value">
-        <label style="margin:0">РўРѕР»С‰: <span id="szVal">${drawSize}</span></label>
+        <label style="margin:0">Толщ: <span id="szVal">${drawSize}</span></label>
         <input type="range" min="1" max="28" value="${drawSize}" style="width:70px;margin:0" oninput="drawSize=Number(this.value);document.getElementById('szVal').textContent=this.value">
-        <label style="margin:0">РџСЂРѕР·СЂ: <span id="alVal">${Math.round(drawAlpha*100)}%</span></label>
+        <label style="margin:0">Прозр: <span id="alVal">${Math.round(drawAlpha*100)}%</span></label>
         <input type="range" min="10" max="100" value="${Math.round(drawAlpha*100)}" style="width:65px;margin:0" oninput="drawAlpha=Number(this.value)/100;document.getElementById('alVal').textContent=this.value+'%'">
       </div>
       <div style="margin-top:6px;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px">
         ${[
-          {n:"РћР±С‹С‡РЅС‹Р№", f:"-apple-system, Arial, sans-serif", s:"font-weight:500"},
-          {n:"РљСѓСЂСЃРёРІ", f:"Georgia, 'Times New Roman', serif", s:"font-style:italic;font-weight:500"},
-          {n:"РљРЅРёР¶РЅС‹Р№", f:"'Palatino Linotype', 'Times New Roman', serif", s:"font-weight:600"},
-          {n:"РњР°С€РёРЅРєР°", f:"'Courier New', monospace", s:"font-weight:600"},
-          {n:"РњР°СЂРєРµСЂ", f:"'Comic Sans MS', 'Chalkboard SE', cursive", s:"font-weight:600"},
-          {n:"Р–РёСЂРЅС‹Р№", f:"Impact, 'Arial Black', sans-serif", s:"font-weight:900;letter-spacing:0.5px"},
-          {n:"РўРѕРЅРєРёР№", f:"'Trebuchet MS', Helvetica, sans-serif", s:"font-weight:300;letter-spacing:1px"},
-          {n:"Р—Р°РіР»Р°РІРЅС‹Р№", f:"Verdana, sans-serif", s:"font-variant:small-caps;font-weight:700"}
+          {n:"Обычный", f:"-apple-system, Arial, sans-serif", s:"font-weight:500"},
+          {n:"Курсив", f:"Georgia, 'Times New Roman', serif", s:"font-style:italic;font-weight:500"},
+          {n:"Книжный", f:"'Palatino Linotype', 'Times New Roman', serif", s:"font-weight:600"},
+          {n:"Машинка", f:"'Courier New', monospace", s:"font-weight:600"},
+          {n:"Маркер", f:"'Comic Sans MS', 'Chalkboard SE', cursive", s:"font-weight:600"},
+          {n:"Жирный", f:"Impact, 'Arial Black', sans-serif", s:"font-weight:900;letter-spacing:0.5px"},
+          {n:"Тонкий", f:"'Trebuchet MS', Helvetica, sans-serif", s:"font-weight:300;letter-spacing:1px"},
+          {n:"Заглавный", f:"Verdana, sans-serif", s:"font-variant:small-caps;font-weight:700"}
         ].map(ft => `<button type="button" class="btn btn-sm ${drawFont===ft.f && drawFontStyle===ft.s ? 'btn-active' : 'btn-soft'}" style="white-space:nowrap;font-family:${ft.f};${ft.s}" onclick="drawFont=\`${ft.f}\`;drawFontStyle='${ft.s}';renderCustomSheetsPage()">${ft.n}</button>`).join("")}
       </div>
     </div>
@@ -658,17 +658,17 @@ function renderCustomSheetsPage() {
       <div id="textLayer"></div>
     </div>
     <div class="row" style="margin-top:8px">
-      <button class="btn btn-red btn-sm" onclick="eraseAllOnSheet()">Р›Р°СЃС‚РёРє РІСЃРµРіРѕ</button>
+      <button class="btn btn-red btn-sm" onclick="eraseAllOnSheet()">Ластик всего</button>
       <span id="toolHint" style="font-size:12px;color:var(--muted);margin-left:auto">${getToolHint()}</span>
     </div>
   `;
 
   initCanvasBoard(cur);
 }function getToolHint() {
-  if (drawTool === "text") return "РќР°Р¶РјРёС‚Рµ РЅР° Р»СЋР±РѕРµ РјРµСЃС‚Рѕ Р»РёСЃС‚Р°, С‡С‚РѕР±С‹ РЅР°РїРёСЃР°С‚СЊ С‚РµРєСЃС‚";
-  if (drawTool === "photo") return pendingSheetPhoto ? "РќР°Р¶РјРёС‚Рµ РЅР° Р»РёСЃС‚, РєСѓРґР° РїРѕСЃС‚Р°РІРёС‚СЊ С„РѕС‚Рѕ!" : "Р’С‹Р±РµСЂРёС‚Рµ С„РѕС‚Рѕ РєРЅРѕРїРєРѕР№ В«Р¤РѕС‚РѕВ»";
-  if (drawTool === "ruler") return "РљРѕСЃРЅРёС‚РµСЃСЊ Рё РїРѕС‚СЏРЅРёС‚Рµ РґР»СЏ СЂРѕРІРЅРѕР№ Р»РёРЅРёРё";
-  return "Р РёСЃСѓР№С‚Рµ РїР°Р»СЊС†РµРј РёР»Рё СЃС‚РёР»СѓСЃРѕРј";
+  if (drawTool === "text") return "Нажмите на любое место листа, чтобы написать текст";
+  if (drawTool === "photo") return pendingSheetPhoto ? "Нажмите на лист, куда поставить фото!" : "Выберите фото кнопкой «Фото»";
+  if (drawTool === "ruler") return "Коснитесь и потяните для ровной линии";
+  return "Рисуйте пальцем или стилусом";
 }
 
 function setDrawTool(t) {
@@ -700,23 +700,23 @@ function pickSheetPhoto(inp) {
 
 function addCustomSheet() {
   const num = db.customSheets.length + 1;
-  db.customSheets.push({ id: "s_" + Date.now(), title: "Р›РёСЃС‚ " + num, img: "", texts: [], photos: [] });
+  db.customSheets.push({ id: "s_" + Date.now(), title: "Лист " + num, img: "", texts: [], photos: [] });
   activeSheetIdx = db.customSheets.length - 1;
   saveDB(); renderCustomSheetsPage();
 }
 function renameCustomSheet() {
   const cur = db.customSheets[activeSheetIdx];
-  const name = prompt("РќР°Р·РІР°РЅРёРµ Р»РёСЃС‚Р°:", cur.title);
+  const name = prompt("Название листа:", cur.title);
   if (name && name.trim()) { cur.title = name.trim(); saveDB(); renderCustomSheetsPage(); }
 }
 function deleteCustomSheet() {
-  if (!confirm("РЈРґР°Р»РёС‚СЊ СЌС‚РѕС‚ Р»РёСЃС‚?")) return;
+  if (!confirm("Удалить этот лист?")) return;
   db.customSheets.splice(activeSheetIdx, 1);
   activeSheetIdx = Math.max(0, activeSheetIdx - 1);
   saveDB(); renderCustomSheetsPage();
 }
 function eraseAllOnSheet() {
-  if (!confirm("РЎС‚РµСЂРµС‚СЊ Р’РЎРЃ СЃ СЌС‚РѕРіРѕ Р»РёСЃС‚Р° (СЂРёСЃСѓРЅРѕРє, С„РѕС‚Рѕ Рё С‚РµРєСЃС‚)?")) return;
+  if (!confirm("Стереть ВСЁ с этого листа (рисунок, фото и текст)?")) return;
   const cur = db.customSheets[activeSheetIdx];
   cur.img = "";
   cur.texts = [];
@@ -751,13 +751,13 @@ function eraseAllOnSheet() {
       img.src = ph.src;
       img.style.cssText = "width:100%;display:block;border-radius:6px;pointer-events:none";
       const delBtn = document.createElement("button");
-      delBtn.textContent = "Г—";
+      delBtn.textContent = "×";
       delBtn.style.cssText = "position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:none;background:#dc2626;color:#fff;font-size:12px;font-weight:700;cursor:pointer;padding:0";
       delBtn.onclick = e => { e.stopPropagation(); sheetObj.photos.splice(idx, 1); saveDB(); renderPhotoPins(); };
       wrap.appendChild(img);
       wrap.appendChild(delBtn);
 
-      // РџРµСЂРµС‚Р°СЃРєРёРІР°РЅРёРµ С„РѕС‚Рѕ РїР°Р»СЊС†РµРј РїРѕ Р»РёСЃС‚Сѓ
+      // Перетаскивание фото пальцем по листу
       let dragging = false, ox = 0, oy = 0;
       wrap.onpointerdown = e => {
         if (e.target === delBtn) return;
@@ -812,11 +812,11 @@ function eraseAllOnSheet() {
       sheetObj.photos.push({ x: Math.max(4, pos.x - 65), y: Math.max(4, pos.y - 65), w: 130, src: pendingSheetPhoto });
       pendingSheetPhoto = "";
       saveDB(); renderPhotoPins();
-      document.getElementById("toolHint").textContent = "Р¤РѕС‚Рѕ РґРѕР±Р°РІР»РµРЅРѕ! РџРµСЂРµС‚Р°С‰РёС‚Рµ РµРіРѕ РїР°Р»СЊС†РµРј РІ РЅСѓР¶РЅРѕРµ РјРµСЃС‚Рѕ";
+      document.getElementById("toolHint").textContent = "Фото добавлено! Перетащите его пальцем в нужное место";
       return;
     }
     if (drawTool === "text") {
-      sheetObj.texts.push({ x: Math.max(6, pos.x - 10), y: Math.max(6, pos.y - 12), text: "РўРµРєСЃС‚", color: drawColor, font: drawFont, fstyle: drawFontStyle });
+      sheetObj.texts.push({ x: Math.max(6, pos.x - 10), y: Math.max(6, pos.y - 12), text: "Текст", color: drawColor, font: drawFont, fstyle: drawFontStyle });
       saveDB(); renderTextPins();
       const last = tLayer.lastElementChild;
       if (last) { last.focus(); document.execCommand("selectAll", false, null); }
@@ -864,91 +864,91 @@ function eraseAllOnSheet() {
   const s = db.settings;
 
   document.getElementById("sheet").innerHTML = `
-    <h2><span>РќР°СЃС‚СЂРѕР№РєРё С‚РµС‚СЂР°РґРєРё</span></h2>
+    <h2><span>Настройки тетрадки</span></h2>
 
     <div class="note-card between">
-      <div><b>РњР°СЃС‚РµСЂ: ${curUser ? curUser.name : 'РњР°СЃС‚РµСЂ'}</b><div style="font-size:12px;color:var(--muted)">Р›РѕРіРёРЅ: ${curLogin || 'Р“РѕСЃС‚СЊ'}</div></div>
-      <button class="btn btn-red btn-sm" onclick="logoutUser()">Р’С‹Р№С‚Рё</button>
+      <div><b>Мастер: ${curUser ? curUser.name : 'Мастер'}</b><div style="font-size:12px;color:var(--muted)">Логин: ${curLogin || 'Гость'}</div></div>
+      <button class="btn btn-red btn-sm" onclick="logoutUser()">Выйти</button>
     </div>
 
     <div class="note-card">
-      <div style="font-weight:700;margin-bottom:8px">Р’РЅРµС€РЅРёР№ РІРёРґ Рё СЏР·С‹Рє</div>
+      <div style="font-weight:700;margin-bottom:8px">Внешний вид и язык</div>
       <div class="row" style="margin-bottom:8px">
         <div style="flex:1">
-          <label>РўРµРјР° С‚РµС‚СЂР°РґРё</label>
+          <label>Тема тетради</label>
           <select style="margin:2px 0 0" onchange="db.settings.theme=this.value;saveDB();applyAppSettings()">
-            <option value="classic" ${s.theme==='classic'?'selected':''}>РљР»Р°СЃСЃРёС‡РµСЃРєР°СЏ (Р±РµР»Р°СЏ)</option>
-            <option value="craft" ${s.theme==='craft'?'selected':''}>РўС‘РїР»С‹Р№ РєСЂР°С„С‚</option>
-            <option value="rose" ${s.theme==='rose'?'selected':''}>РќРµР¶РЅРѕ-СЂРѕР·РѕРІР°СЏ</option>
-            <option value="dark" ${s.theme==='dark'?'selected':''}>РўС‘РјРЅР°СЏ РІРµС‡РµСЂРЅСЏСЏ</option>
+            <option value="classic" ${s.theme==='classic'?'selected':''}>Классическая (белая)</option>
+            <option value="craft" ${s.theme==='craft'?'selected':''}>Тёплый крафт</option>
+            <option value="rose" ${s.theme==='rose'?'selected':''}>Нежно-розовая</option>
+            <option value="dark" ${s.theme==='dark'?'selected':''}>Тёмная вечерняя</option>
           </select>
         </div>
         <div style="flex:1">
-          <label>Р’Р°Р»СЋС‚Р° РґРµРЅРµРі</label>
+          <label>Валюта денег</label>
           <select style="margin:2px 0 0" onchange="db.settings.currency=this.value;saveDB();renderBackupPage()">
-            <option value="в‚Ѕ" ${s.currency==='в‚Ѕ'?'selected':''}>в‚Ѕ (Р СѓР±Р»Рё)</option>
-            <option value="в‚ё" ${s.currency==='в‚ё'?'selected':''}>в‚ё (РўРµРЅРіРµ)</option>
-            <option value="Br" ${s.currency==='Br'?'selected':''}>Br (Р‘РµР». СЂСѓР±)</option>
-            <option value="$" ${s.currency==='$'?'selected':''}>$ (Р”РѕР»Р»Р°СЂС‹)</option>
-            <option value="в‚¬" ${s.currency==='в‚¬'?'selected':''}>в‚¬ (Р•РІСЂРѕ)</option>
+            <option value="₽" ${s.currency==='₽'?'selected':''}>₽ (Рубли)</option>
+            <option value="₸" ${s.currency==='₸'?'selected':''}>₸ (Тенге)</option>
+            <option value="Br" ${s.currency==='Br'?'selected':''}>Br (Бел. руб)</option>
+            <option value="$" ${s.currency==='$'?'selected':''}>$ (Доллары)</option>
+            <option value="€" ${s.currency==='€'?'selected':''}>€ (Евро)</option>
           </select>
         </div>
       </div>
 
       <div class="row">
         <div style="flex:1">
-          <label>РЇР·С‹Рє РёРЅС‚РµСЂС„РµР№СЃР°</label>
+          <label>Язык интерфейса</label>
           <select style="margin:2px 0 0" onchange="db.settings.lang=this.value;saveDB();applyAppSettings();renderBackupPage()">
-            <option value="ru" ${s.lang==='ru'?'selected':''}>Р СѓСЃСЃРєРёР№</option>
+            <option value="ru" ${s.lang==='ru'?'selected':''}>Русский</option>
             <option value="en" ${s.lang==='en'?'selected':''}>English</option>
           </select>
         </div>
         <div style="flex:1">
-          <label>Р Р°Р·РјРµСЂ С€СЂРёС„С‚Р°</label>
+          <label>Размер шрифта</label>
           <select style="margin:2px 0 0" onchange="db.settings.largeText=(this.value==='1');saveDB();applyAppSettings()">
-            <option value="0" ${!s.largeText?'selected':''}>РћР±С‹С‡РЅС‹Р№</option>
-            <option value="1" ${s.largeText?'selected':''}>РљСЂСѓРїРЅС‹Р№</option>
+            <option value="0" ${!s.largeText?'selected':''}>Обычный</option>
+            <option value="1" ${s.largeText?'selected':''}>Крупный</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="note-card">
-      <div style="font-weight:700;margin-bottom:8px">Р—РІСѓРє Рё С„РѕРЅРѕРІР°СЏ РјСѓР·С‹РєР° РґР»СЏ СЃР°Р»РѕРЅР°</div>
+      <div style="font-weight:700;margin-bottom:8px">Звук и фоновая музыка для салона</div>
       <div class="between" style="margin-bottom:8px">
-        <span style="font-size:14px">Р—РІСѓРє РїРµСЂРµР»РёСЃС‚С‹РІР°РЅРёСЏ Рё РјРѕРЅРµС‚РєРё</span>
-        <button class="btn btn-sm ${s.sound?'btn-green':'btn-soft'}" onclick="db.settings.sound=!db.settings.sound;saveDB();if(db.settings.sound)playCoinSound();renderBackupPage()">${s.sound?'Р’РєР»СЋС‡РµРЅРѕ':'Р’С‹РєР»СЋС‡РµРЅРѕ'}</button>
+        <span style="font-size:14px">Звук перелистывания и монетки</span>
+        <button class="btn btn-sm ${s.sound?'btn-green':'btn-soft'}" onclick="db.settings.sound=!db.settings.sound;saveDB();if(db.settings.sound)playCoinSound();renderBackupPage()">${s.sound?'Включено':'Выключено'}</button>
       </div>
       <div class="between" style="margin-bottom:6px">
-        <span style="font-size:14px">Р¤РѕРЅРѕРІР°СЏ РјСѓР·С‹РєР° (Р»Р°СѓРЅР¶-РїРёР°РЅРѕ)</span>
-        <button class="btn btn-sm ${s.music?'btn-green':'btn-soft'}" onclick="toggleSalonMusic(!db.settings.music);renderBackupPage()">${s.music?'РРіСЂР°РµС‚':'Р’С‹РєР»СЋС‡РµРЅР°'}</button>
+        <span style="font-size:14px">Фоновая музыка (лаунж-пиано)</span>
+        <button class="btn btn-sm ${s.music?'btn-green':'btn-soft'}" onclick="toggleSalonMusic(!db.settings.music);renderBackupPage()">${s.music?'Играет':'Выключена'}</button>
       </div>
       <div class="row" style="font-size:12px">
-        <label style="margin:0">Р“СЂРѕРјРєРѕСЃС‚СЊ РјСѓР·С‹РєРё:</label>
+        <label style="margin:0">Громкость музыки:</label>
         <input type="range" min="5" max="100" value="${Math.round((s.musicVol||0.25)*100)}" style="flex:1;margin:0" oninput="db.settings.musicVol=Number(this.value)/100;saveDB()">
       </div>
     </div>
 
     <div class="note-card">
-      <div style="font-weight:700;margin-bottom:6px">Р РµР·РµСЂРІРЅР°СЏ РєРѕРїРёСЏ С‚РµС‚СЂР°РґРєРё</div>
-      <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">РЎРѕС…СЂР°РЅСЏР№С‚Рµ С„Р°Р№Р» РєРѕРїРёРё РІ В«Р¤Р°Р№Р»С‹В» iPhone, С‡С‚РѕР±С‹ РІСЃРµ РєР»РёРµРЅС‚С‹, С‚РµС…РєР°СЂС‚С‹ Рё С„РёРЅР°РЅСЃС‹ Р±С‹Р»Рё РІ Р±РµР·РѕРїР°СЃРЅРѕСЃС‚Рё:</p>
-      <button class="btn btn-full" onclick="dlBackup()">РЎРєР°С‡Р°С‚СЊ СЂРµР·РµСЂРІРЅСѓСЋ РєРѕРїРёСЋ (.json)</button>
-      <label class="btn btn-soft btn-full" style="margin-top:8px;display:block;text-align:center;cursor:pointer">Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РёР· С„Р°Р№Р»Р°<input type="file" accept=".json" style="display:none" onchange="upBackup(event)"></label>
+      <div style="font-weight:700;margin-bottom:6px">Резервная копия тетрадки</div>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Сохраняйте файл копии в «Файлы» iPhone, чтобы все клиенты, техкарты и финансы были в безопасности:</p>
+      <button class="btn btn-full" onclick="dlBackup()">Скачать резервную копию (.json)</button>
+      <label class="btn btn-soft btn-full" style="margin-top:8px;display:block;text-align:center;cursor:pointer">Восстановить из файла<input type="file" accept=".json" style="display:none" onchange="upBackup(event)"></label>
     </div>
   `;
 }
 function dlBackup() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" })); a.download = `tetrad_mastera_${new Date().toISOString().slice(0,10)}.json`; a.click(); }
-function upBackup(ev) { const f = ev.target.files; if (!f) return; const r = new FileReader(); r.onload = e => { try { db = JSON.parse(e.target.result); saveDB(); goPage(0); alert("РўРµС‚СЂР°РґСЊ РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅР°!"); } catch { alert("РќРµРІРµСЂРЅС‹Р№ С„Р°Р№Р»"); } }; r.readAsText(f); }
+function upBackup(ev) { const f = ev.target.files; if (!f) return; const r = new FileReader(); r.onload = e => { try { db = JSON.parse(e.target.result); saveDB(); goPage(0); alert("Тетрадь восстановлена!"); } catch { alert("Неверный файл"); } }; r.readAsText(f); }
 
-/* === РќРђРЎРўР РћР™РљР, РўР•РњР«, Р’РђР›Р®РўРђ, РЇР—Р«Рљ, Р—Р’РЈРљ Р Р¤РћРќРћР’РђРЇ РњРЈР—Р«РљРђ === */
+/* === НАСТРОЙКИ, ТЕМЫ, ВАЛЮТА, ЯЗЫК, ЗВУК И ФОНОВАЯ МУЗЫКА === */
 if (!db.settings) {
   db.settings = { currency: "${curSym()}", theme: "classic", lang: "ru", sound: true, music: false, musicVol: 0.25, largeText: false };
 }
 const curSym = () => (db.settings && db.settings.currency) || "${curSym()}";
 
 const I18N = {
-  ru: { tabs: ["Р—Р°РїРёСЃРё","РўРµС…РєР°СЂС‚С‹","Р¤РёРЅР°РЅСЃС‹","РџСЂР°Р№СЃС‹","РЎРІРѕРё Р»РёСЃС‚С‹","РќР°СЃС‚СЂРѕР№РєРё"], prev: "в—Ђ РќР°Р·Р°Рґ", next: "Р’РїРµСЂС‘Рґ в–¶" },
-  en: { tabs: ["Bookings","Tech Cards","Finance","Prices","My Sheets","Settings"], prev: "в—Ђ Prev", next: "Next в–¶" }
+  ru: { tabs: ["Записи","Техкарты","Финансы","Прайсы","Свои листы","Настройки"], prev: "◀ Назад", next: "Вперёд ▶" },
+  en: { tabs: ["Bookings","Tech Cards","Finance","Prices","My Sheets","Settings"], prev: "◀ Prev", next: "Next ▶" }
 };
 
 function applyAppSettings() {
@@ -1039,7 +1039,7 @@ function toggleSalonMusic(enabled) {
     musicTimer = setInterval(playChord, 3000);
   } catch {}
 }
-/* === Р Р•Р“РРЎРўР РђР¦РРЇ, Р’РҐРћР” Р РЎРћРҐР РђРќР•РќРР• Р’ COOKIE === */
+/* === РЕГИСТРАЦИЯ, ВХОД И СОХРАНЕНИЕ В COOKIE === */
 const USERS_KEY = "salon_users_v1";
 let authMode = "register"; // register | login
 
@@ -1082,26 +1082,26 @@ function toggleAuthMode() {
 function updateAuthUI() {
   const isReg = authMode === "register";
   document.getElementById("authNameWrap").style.display = isReg ? "block" : "none";
-  document.getElementById("authSub").textContent = isReg ? "Р РµРіРёСЃС‚СЂР°С†РёСЏ РЅРѕРІРѕР№ С‚РµС‚СЂР°РґРё РјР°СЃС‚РµСЂР°" : "Р’С…РѕРґ РІ Р»РёС‡РЅСѓСЋ С‚РµС‚СЂР°РґСЊ РјР°СЃС‚РµСЂР°";
-  document.getElementById("authBtn").textContent = isReg ? "Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊСЃСЏ Рё РІРѕР№С‚Рё" : "Р’РѕР№С‚Рё РІ С‚РµС‚СЂР°РґСЊ";
-  document.getElementById("authToggle").textContent = isReg ? "РЈР¶Рµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹? Р’РѕР№С‚Рё" : "РЎРѕР·РґР°С‚СЊ РЅРѕРІС‹Р№ Р°РєРєР°СѓРЅС‚";
+  document.getElementById("authSub").textContent = isReg ? "Регистрация новой тетради мастера" : "Вход в личную тетрадь мастера";
+  document.getElementById("authBtn").textContent = isReg ? "Зарегистрироваться и войти" : "Войти в тетрадь";
+  document.getElementById("authToggle").textContent = isReg ? "Уже зарегистрированы? Войти" : "Создать новый аккаунт";
 }
 
 function submitAuth() {
   const login = (document.getElementById("authLogin").value || "").trim().toLowerCase();
   const pass = (document.getElementById("authPass").value || "").trim();
-  const name = (document.getElementById("authName").value || "").trim() || "РњР°СЃС‚РµСЂ";
+  const name = (document.getElementById("authName").value || "").trim() || "Мастер";
 
-  if (!login || !pass) return alert("Р’РІРµРґРёС‚Рµ Р»РѕРіРёРЅ Рё РїР°СЂРѕР»СЊ!");
+  if (!login || !pass) return alert("Введите логин и пароль!");
   const users = getUsers();
 
   if (authMode === "register") {
-    if (users.some(u => u.login === login)) return alert("РўР°РєРѕР№ Р»РѕРіРёРЅ СѓР¶Рµ Р·Р°РЅСЏС‚!");
+    if (users.some(u => u.login === login)) return alert("Такой логин уже занят!");
     users.push({ login, pass, name });
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
   } else {
     const found = users.find(u => u.login === login && u.pass === pass);
-    if (!found) return alert("РќРµРІРµСЂРЅС‹Р№ Р»РѕРіРёРЅ РёР»Рё РїР°СЂРѕР»СЊ!");
+    if (!found) return alert("Неверный логин или пароль!");
   }
 
   setCookie("salon_session", login, 365);
